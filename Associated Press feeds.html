@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- saved from url=(0034)https://475293.xyz/livechoice.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+<meta name="viewport" content="width=device-width">
+<link rel="icon" href="https://vivo.tools.bbc.co.uk/favicon.ico">
+<title>Associated Press feeds</title>
+<script src="./Associated Press feeds_files/hls.light.min.js"></script>
+<style>body { background-color: #27062e; } .video-container { position: relative; width: 100%; aspect-ratio: 16 / 9; max-width: 640px; } .video-container video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; } p, a { color: white; font-family: sans-serif; } .yunli { padding: 10px; } .yunli.active { background-color: #0ac914; color: white; font-weight: bold }</style>
+</head>
+<body>
+<p>This is Live Choice feeds from Associated Press news agency, from 1 all the way to 6, in SD. <a target="_blank" href="https://news-exchange.ebu.ch/charactergenerator/ebu3">(Rough) Feed Schedule, from EBU</a> | <a href="https://475293.xyz/reuters.html">Reuters feeds</a></p>
+<hr>
+<div class="video-container">
+<video controls="" id="lily" src="blob:https://475293.xyz/17299302-9b86-4c18-b348-54d65fe89a72"></video>
+</div>
+    <p>Current Time: <span id="sunny">Sat, 03 Jan 2026 06:57:03 GMT</span></p>
+<div class="selector">
+	<button class="yunli active" onclick="playStream(&#39;os1&#39;, this)">Direct</button>
+	<button class="yunli" onclick="playStream(&#39;os2&#39;, this)">Live Choice 1</button>
+	<button class="yunli" onclick="playStream(&#39;os3&#39;, this)">Live Choice 2</button>
+	<button class="yunli" onclick="playStream(&#39;os4&#39;, this)">Live Choice 3</button>
+	<button class="yunli" onclick="playStream(&#39;os5&#39;, this)">Live Choice 4</button>
+	<button class="yunli" onclick="playStream(&#39;os6&#39;, this)">Live Choice 5</button>
+	<button class="yunli" onclick="playStream(&#39;os7&#39;, this)">Live Choice 6</button>
+</div>
+<script>
+var dahlia = document.getElementById("lily");
+const streams = {
+	os1: 'https://streaming-a-806.cdn.nextologies.com/Ugg7ohj1KOol2v04/live_LZhmmII6x8GR7I3ig3zQ/AP_FEED_1_1000k/chunks.m3u8',
+	os2: 'https://streaming-a-806.cdn.nextologies.com/4M2gqURXdsxuPj01/live_LZhmmII6x8GR7I3ig3zQ/AP_FEED_2_1000k/chunks.m3u8',
+	os3: 'https://streaming-a-806.cdn.nextologies.com/SCNek2Fa6TFmNF02/live_LZhmmII6x8GR7I3ig3zQ/AP_FEED_3_1000k/chunks.m3u8',
+	os4: 'https://streaming-a-806.cdn.nextologies.com/eZWEYDN1QYcHsM03/live_LZhmmII6x8GR7I3ig3zQ/AP_FEED_4_1000k/chunks.m3u8',
+	os5: 'https://streaming-a-806.cdn.nextologies.com/dd20476021b1fc5dd4fe0e50fabdc2bz/live_LZhmmII6x8GR7I3ig3zQ/AP_LC04_1000k/chunks.m3u8',
+	os6: 'https://streaming-a-806.cdn.nextologies.com/b88e314b3e2b62b5756ba2fc95289f21/live_LZhmmII6x8GR7I3ig3zQ/5525b517_AP_LC05_2500k/chunks.m3u8',
+	os7: 'https://streaming-a-806.cdn.nextologies.com/38dafadc68316650d32c7e974332e5b8/live_LZhmmII6x8GR7I3ig3zQ/8525b51D_AP_LC06_2500k/chunks.m3u8'
+};
+let rose;
+function playStream(key, buttonElement) {
+	const url = streams[key];
+	document.querySelectorAll('.yunli').forEach(btn => btn.classList.remove('active'));
+	buttonElement.classList.add('active');
+if(Hls.isSupported()) {
+	if (rose) {
+		rose.destroy();
+	}
+rose = new Hls();
+rose.loadSource(url);
+rose.attachMedia(dahlia);
+rose.on(Hls.Events.MANIFEST_PARSED,function() {
+dahlia.play();
+});
+}
+}
+function asta() {
+const localTime = new Date().toUTCString('en-GB');
+document.querySelector('#sunny').textContent = localTime;
+}
+setInterval(asta, 1000);
+window.onload = () => document.querySelector('.yunli').click();
+</script>
+<script defer="" src="./Associated Press feeds_files/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;497b983174de4000acdb17afce4e3089&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+
+</body></html>
